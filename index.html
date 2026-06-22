@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WhatsApp Lead Button — Live Demo</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --card: #171a21;
+    --accent: #25D366;
+    --text: #e8eaed;
+    --muted: #9aa0a6;
+    --border: #2a2e37;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  header {
+    padding: 60px 24px 30px;
+    text-align: center;
+  }
+  header h1 {
+    margin: 0 0 12px;
+    font-size: 2.2rem;
+  }
+  header p {
+    color: var(--muted);
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 20px 24px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  @media (max-width: 760px) {
+    .wrap { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+  }
+  .card h2 {
+    margin-top: 0;
+    font-size: 1.1rem;
+    color: var(--accent);
+  }
+  label {
+    display: block;
+    margin: 14px 0 6px;
+    font-size: .85rem;
+    color: var(--muted);
+  }
+  input, select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #0f1115;
+    color: var(--text);
+    font-size: .95rem;
+  }
+  input[type="checkbox"] { width: auto; }
+  .checkbox-row { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+  .checkbox-row label { margin: 0; }
+  pre {
+    background: #0b0d11;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    overflow-x: auto;
+    font-size: .82rem;
+    color: #c4f5d6;
+  }
+  button {
+    margin-top: 18px;
+    background: var(--accent);
+    color: #06210f;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    font-size: .95rem;
+  }
+  button:hover { opacity: .9; }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 30px 24px 60px;
+    font-size: .85rem;
+  }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>💬 WhatsApp Lead Button</h1>
+  <p>A zero-dependency, embeddable floating WhatsApp CTA widget. No build step, no framework — drop in one script tag and start converting visitors into WhatsApp leads.</p>
+</header>
+
+<div class="wrap">
+  <div class="card">
+    <h2>Live Configurator</h2>
+
+    <label for="phone">Phone (with country code, no +)</label>
+    <input id="phone" type="text" value="923001234567" />
+
+    <label for="message">Prefilled message</label>
+    <input id="message" type="text" value="Hi! I'm interested in your services." />
+
+    <label for="position">Position</label>
+    <select id="position">
+      <option value="bottom-right" selected>Bottom Right</option>
+      <option value="bottom-left">Bottom Left</option>
+    </select>
+
+    <label for="color">Button color</label>
+    <input id="color" type="color" value="#25D366" />
+
+    <label for="label">Label text (optional)</label>
+    <input id="label" type="text" value="Chat with us" />
+
+    <label for="size">Size (px)</label>
+    <input id="size" type="number" value="60" min="40" max="100" />
+
+    <div class="checkbox-row">
+      <input id="pulse" type="checkbox" checked />
+      <label for="pulse">Pulse animation</label>
+    </div>
+
+    <button id="apply">Apply configuration</button>
+  </div>
+
+  <div class="card">
+    <h2>Embed code</h2>
+    <p style="color:var(--muted); font-size:.85rem;">Option 1 — script tag only:</p>
+    <pre id="snippet-tag"></pre>
+    <p style="color:var(--muted); font-size:.85rem;">Option 2 — programmatic init:</p>
+    <pre id="snippet-js"></pre>
+  </div>
+</div>
+
+<footer>
+  MIT Licensed. Built for hospitality &amp; tourism sites (Alnoor Escapes, Peaks of Pakistan, FastFlashFiber pattern). <br />
+  <a href="https://github.com/HFawad0231/whatsapp-lead-button">View on GitHub</a>
+</footer>
+
+<script src="whatsapp-lead-button.js"></script>
+<script>
+  var currentWidget = null;
+
+  function readConfig() {
+    return {
+      phone: document.getElementById('phone').value,
+      message: document.getElementById('message').value,
+      position: document.getElementById('position').value,
+      color: document.getElementById('color').value,
+      label: document.getElementById('label').value,
+      size: parseInt(document.getElementById('size').value, 10),
+      pulse: document.getElementById('pulse').checked
+    };
+  }
+
+  function updateSnippets(cfg) {
+    document.getElementById('snippet-tag').textContent =
+      '<script src="whatsapp-lead-button.js"\n' +
+      '  data-phone="' + cfg.phone + '"\n' +
+      '  data-message="' + cfg.message + '"\n' +
+      '  data-position="' + cfg.position + '"\n' +
+      '  data-color="' + cfg.color + '"\n' +
+      '  data-label="' + cfg.label + '"\n' +
+      '  data-size="' + cfg.size + '"\n' +
+      '  data-pulse="' + cfg.pulse + '">\n</' + 'script>';
+
+    document.getElementById('snippet-js').textContent =
+      'WhatsAppLeadButton.init({\n' +
+      '  phone: "' + cfg.phone + '",\n' +
+      '  message: "' + cfg.message + '",\n' +
+      '  position: "' + cfg.position + '",\n' +
+      '  color: "' + cfg.color + '",\n' +
+      '  label: "' + cfg.label + '",\n' +
+      '  size: ' + cfg.size + ',\n' +
+      '  pulse: ' + cfg.pulse + '\n' +
+      '});';
+  }
+
+  function render() {
+    var cfg = readConfig();
+    if (currentWidget && currentWidget.parentNode) {
+      currentWidget.parentNode.removeChild(currentWidget);
+    }
+    currentWidget = WhatsAppLeadButton.init(cfg);
+    updateSnippets(cfg);
+  }
+
+  document.getElementById('apply').addEventListener('click', render);
+  render();
+</script>
+
+</body>
+</html>
